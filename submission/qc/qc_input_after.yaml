@@ -1,0 +1,15 @@
+# QC sau khi sửa (exports/after_fix -> submission/exports/after), mẫu số tách riêng theo tầng.
+# Nguồn số liệu: submission/qc/after/summary.json + qc/review_log.csv (dòng status=confirmed còn lại).
+layers:
+  # Còn lại: c3 472-479 thiếu review_reason=partial_event (8). driver_id c2 đã sửa.
+  - {name: A_state_frames, sample_n: 1440, confirmed_errors: 8}
+  # face_uid c2/c2r/c3r đã sửa; không còn lỗi đã xác nhận.
+  - {name: A_landmark_points, sample_n: 600, confirmed_errors: 0}
+  # 2 flag EVENT_DURATION còn lại là event chạm biên clip, đã đánh pending: c1 đúng guideline,
+  # c3 đúng ở mức event (lỗi review_reason đã tính ở tầng state)
+  - {name: B_events, sample_n: 5, confirmed_errors: 0, critical_unresolved: 0}
+permission_ok: true
+reference_ok: true        # c1: giữ bản A làm reference (r2 đảo thứ tự mi dưới, chóp mũi 13 lệch) — Đức phân xử
+guideline_ok: true
+coverage_ok: true
+review_complete: true     # Đức đã review xong phiếu QC (54 dòng) và review_log (16 dòng)

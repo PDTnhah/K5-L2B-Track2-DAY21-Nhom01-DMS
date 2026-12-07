@@ -1,0 +1,18 @@
+# QC lần 1 (exports/before), mẫu số tách riêng theo tầng, không cộng dồn.
+# Nguồn số liệu: reports/before/summary.json (units_checked) + qc/review_log.csv (status confirmed/fixed).
+layers:
+  # 1440 frame = 3 clip x 480. Lỗi đã xác nhận (frame):
+  #   c1 194-199 review_reason=asymmetric thừa (6) + c1 466-479 thiếu eyes_closed_event/partial_event (14)
+  #   + c2 10-29 phone_event=true khi gaze=road (20) + c2 driver_id=dv-g03 cả clip (480)
+  #   + c3 472-479 thiếu review_reason=partial_event (8)  = 528
+  - {name: A_state_frames, sample_n: 1440, confirmed_errors: 528, systemic: true}
+  # 600 điểm = 12 mặt x 50. Lỗi đã xác nhận (điểm thuộc mặt sai group/role/face_uid):
+  #   c2 3 ảnh + c2r không group (4 x 50) + c1r thiếu role=driver (50) + c3r face_uid sai (50) = 300
+  - {name: A_landmark_points, sample_n: 600, confirmed_errors: 300, systemic: true}
+  # 5 event trong events.csv. Lỗi: c2 phone 10-29 thừa (1) + c1 eyes_closed 466-479 bị bỏ sót (1) = 2
+  - {name: B_events, sample_n: 5, confirmed_errors: 2, critical_unresolved: 0}
+permission_ok: true       # clips.csv: perm-synth-0001, lapa-licence-teaching
+reference_ok: true        # c1 có bản gán độc lập -r2, đã phân xử (review_log: OVERLAP-*)
+guideline_ok: true        # dms-lab-v1.1
+coverage_ok: true         # 3 clip, 12 ảnh, không thiếu export
+review_complete: true     # mọi flag lần 1 đã có quyết định trong qc/review_log.csv

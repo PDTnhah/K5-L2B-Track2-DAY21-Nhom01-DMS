@@ -1,0 +1,55 @@
+layer,item_id,clip_id,sample_id,result,issue_id,evidence,reviewer,reviewed_at,version
+A,A1,g03-c1,,pass,,"480 frame, không có SCHEMA_ENUM/MISSING_FIELD trong reports/after",Đức,2026-12-08,1cd8a9d3deb2
+A,A2,g03-c1,,pass,,compare --intersect với r2: eye_left/eye_right kappa 1.0 trên 480 frame (qc/agreement.json),Đức,2026-12-08,1cd8a9d3deb2
+A,A3,g03-c1,,n/a,,không có frame occluded trong states.csv c1,Đức,2026-12-08,1cd8a9d3deb2
+A,A4,g03-c1,,pass,,clips.csv modality=synthetic_rgb,Đức,2026-12-08,1cd8a9d3deb2
+A,A5,g03-c1,,pass,REVIEW_FLAG-6b05117c7b,188-193 asymmetric + can_review; 466-479 partial_event; flag 194-199 đã sửa,Đức,2026-12-08,1cd8a9d3deb2
+A,A6,g03-c1,,pass,,"3 ảnh x 50 điểm, mỗi mặt 1 group (5,6,7), không có flag topology",Đức,2026-12-08,1cd8a9d3deb2
+A,A7,g03-c1,,pass,OVERLAP-NOSE13-g03-c1,"Đức xem overlay 3 ảnh: 50 điểm bám đúng viền; mi dưới đúng thứ tự (đã phân xử); chóp mũi 13 bản A đúng, bản r2 lệch 6-8px",Đức,2026-12-08,1cd8a9d3deb2
+A,A8,g03-c1,,pass,,driver_id=drv-g03; face_uid=g03-c1-drv; perm-synth-0001,Đức,2026-12-08,1cd8a9d3deb2
+B,B1,g03-c1,,pass,,"event 18-33, 466-479 nằm trong 0-479",Đức,2026-12-08,1cd8a9d3deb2
+B,B2,g03-c1,,pass,,eyes_closed 18-33 = 16 frame (đủ ngưỡng); 466-479 = 14 frame chạm biên -> pending,Đức,2026-12-08,1cd8a9d3deb2
+B,B3,g03-c1,,pass,,"r2 khớp biên 18-33: start_err=0, end_err=0",Đức,2026-12-08,1cd8a9d3deb2
+B,B4,g03-c1,,pass,EVENT_STATE_CONFLICT-dce03dc2a1,đã bổ sung event 466-479; so với r2 tp=1 fp=0 fn=0,Đức,2026-12-08,1cd8a9d3deb2
+B,B5,g03-c1,,pass,,không có EVENT_OVERLAP,Đức,2026-12-08,1cd8a9d3deb2
+B,B6,g03-c1,,pass,EVENT_DURATION-e86fe7f212,466-479 có partial_event -> pending; 188-193 unknown+asymmetric,Đức,2026-12-08,1cd8a9d3deb2
+B,B7,g03-c1,,pass,,events.csv có source_export_sha256 + dms-lab-v1.1,Đức,2026-12-08,1cd8a9d3deb2
+A,A6,g03-c1r,,pass,,"1 mặt x 50 điểm, group 8",Đức,2026-12-08,1cd8a9d3deb2
+A,A7,g03-c1r,,pass,,"Đức xem overlay ảnh thật: điểm bám đúng viền; mi mắt trái chia không đều do mặt quay nghiêng (mắt trái hẹp 40px vs 90px), không phải lỗi",Đức,2026-12-08,1cd8a9d3deb2
+A,A8,g03-c1r,,pass,MISSING_DRIVER-97e75e8191,"role=driver, face_uid=g03-c1r-drv (đã sửa)",Đức,2026-12-08,1cd8a9d3deb2
+A,A1,g03-c2,,pass,,"480 frame, không có SCHEMA_ENUM/MISSING_FIELD",Đức,2026-12-08,1cd8a9d3deb2
+A,A2,g03-c2,,pass,,Đức xem 7 frame chuyển trạng thái mắt (A2_g03-c2): nhãn open/half/closed khớp ngưỡng 20%/80%,Đức,2026-12-08,1cd8a9d3deb2
+A,A3,g03-c2,,n/a,,không có frame occluded; track outside 53-63,Đức,2026-12-08,1cd8a9d3deb2
+A,A4,g03-c2,,pass,,"clips.csv modality=simulated_gray, không ghi là NIR",Đức,2026-12-08,1cd8a9d3deb2
+A,A5,g03-c2,,pass,,53-63 track outside -> unknown (unknown.csv),Đức,2026-12-08,1cd8a9d3deb2
+A,A6,g03-c2,,pass,BAD_GROUP-3a40a16009,"3 ảnh đã group (11,10,9), 50 ID đủ",Đức,2026-12-08,1cd8a9d3deb2
+A,A7,g03-c2,,pass,,"Đức xem overlay 3 ảnh: 50 điểm bám đúng viền, thứ tự cụm đúng (kiểm hình học 15/15)",Đức,2026-12-08,1cd8a9d3deb2
+A,A8,g03-c2,,pass,MANUAL-DRIVER_ID-g03-c2,driver_id=drv-g03; face_uid=g03-c2-drv (đã sửa); perm-synth-0001,Đức,2026-12-08,1cd8a9d3deb2
+B,B1,g03-c2,,pass,,phone 99-128 nằm trong 0-479,Đức,2026-12-08,1cd8a9d3deb2
+B,B2,g03-c2,,pass,EVENT_DURATION-4d0cea9f3f,phone 99-128 = 30 frame; event 20 frame đã xoá,Đức,2026-12-08,1cd8a9d3deb2
+B,B3,g03-c2,,pass,,"phone true từ 99, false ở 129, khớp gaze=phone",Đức,2026-12-08,1cd8a9d3deb2
+B,B4,g03-c2,,pass,EVENT_STATE_CONFLICT-c46f195c16,xoá event thừa 10-29; không còn EVENT_STATE_CONFLICT,Đức,2026-12-08,1cd8a9d3deb2
+B,B5,g03-c2,,pass,,không có EVENT_OVERLAP,Đức,2026-12-08,1cd8a9d3deb2
+B,B6,g03-c2,,pass,,"outside 53-63 -> unknown, không nối event qua outside",Đức,2026-12-08,1cd8a9d3deb2
+B,B7,g03-c2,,pass,,events.csv có source_export_sha256 + dms-lab-v1.1,Đức,2026-12-08,1cd8a9d3deb2
+A,A6,g03-c2r,,pass,BAD_GROUP-b49e41ad68,"group 8; 27 visible, 2 occluded, 21 outside",Đức,2026-12-08,1cd8a9d3deb2
+A,A7,g03-c2r,,pass,,"Đức xem overlay ảnh thật: 27 visible bám đúng viền; 21 outside đúng là phần bị che, 2 occluded có vị trí ước lượng hợp lý",Đức,2026-12-08,1cd8a9d3deb2
+A,A8,g03-c2r,,pass,MANUAL-FACE_UID-g03-c2,role=driver; face_uid=g03-c2r-drv (đã sửa); lapa-licence-teaching,Đức,2026-12-08,1cd8a9d3deb2
+A,A1,g03-c3,,pass,,"480 frame, không có SCHEMA_ENUM/MISSING_FIELD",Đức,2026-12-08,1cd8a9d3deb2
+A,A2,g03-c3,,pass,,Đức xem 10 frame chuyển trạng thái mắt (A2_g03-c3): nhãn open/half/closed khớp ngưỡng 20%/80%; đoạn che 228-254 để occluded/unknown,Đức,2026-12-08,1cd8a9d3deb2
+A,A3,g03-c3,,pass,,"228-254 che mắt: eye=unknown, review_reason=occlusion, eyes_closed_event không đoán (unknown.csv)",Đức,2026-12-08,1cd8a9d3deb2
+A,A4,g03-c3,,pass,,clips.csv modality=synthetic_rgb,Đức,2026-12-08,1cd8a9d3deb2
+A,A5,g03-c3,,fail,EVENT_DURATION-bdbab9a9af,472-479 thiếu review_reason=partial_event,Đức,2026-12-08,1cd8a9d3deb2
+A,A6,g03-c3,,pass,,"3 ảnh x 50 điểm, group 5,6,7; outside có lý do",Đức,2026-12-08,1cd8a9d3deb2
+A,A7,g03-c3,,pass,,Đức xem overlay 3 ảnh: điểm visible bám đúng viền; điểm outside đúng là phần bị tay che (kiểm hình học 15/15),Đức,2026-12-08,1cd8a9d3deb2
+A,A8,g03-c3,,pass,,driver_id=drv-g03; face_uid=g03-c3-drv,Đức,2026-12-08,1cd8a9d3deb2
+B,B1,g03-c3,,pass,,"yawn 55-84, eyes_closed 472-479 trong 0-479",Đức,2026-12-08,1cd8a9d3deb2
+B,B2,g03-c3,,pass,,yawn 55-84 = 30 frame; 472-479 chạm biên -> pending,Đức,2026-12-08,1cd8a9d3deb2
+B,B3,g03-c3,,pass,,không có flag biên,Đức,2026-12-08,1cd8a9d3deb2
+B,B4,g03-c3,,pass,,không có EVENT_STATE_CONFLICT,Đức,2026-12-08,1cd8a9d3deb2
+B,B5,g03-c3,,pass,,không có EVENT_OVERLAP,Đức,2026-12-08,1cd8a9d3deb2
+B,B6,g03-c3,,fail,EVENT_DURATION-bdbab9a9af,event chạm biên 472-479 thiếu partial_event,Đức,2026-12-08,1cd8a9d3deb2
+B,B7,g03-c3,,pass,,events.csv có source_export_sha256 + dms-lab-v1.1,Đức,2026-12-08,1cd8a9d3deb2
+A,A6,g03-c3r,,pass,,"1 mặt x 50 điểm, group 4",Đức,2026-12-08,1cd8a9d3deb2
+A,A7,g03-c3r,,pass,,"Đức xem overlay ảnh thật: 50 điểm bám đúng viền, thứ tự cụm đúng (kiểm hình học 15/15)",Đức,2026-12-08,1cd8a9d3deb2
+A,A8,g03-c3r,,pass,MANUAL-FACE_UID-g03-c3r,role=driver; face_uid=g03-c3r-drv (đã sửa); lapa-licence-teaching,Đức,2026-12-08,1cd8a9d3deb2
