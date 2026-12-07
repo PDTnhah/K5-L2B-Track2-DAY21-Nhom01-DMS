@@ -57,7 +57,7 @@ Export từ CVAT (mỗi annotator trên máy mình): `python -m dms_lab export -
 
 | Thành viên | Vai trò | Đóng góp |
 |---|---|---|
-| Phạm Duy Thanh | Annotator c1, Data engineer / QC | Gán c1 (state + 3 ảnh tổng hợp + ảnh thật c1r); sửa REVIEW_FLAG, event 466–479 và role c1r; gom ZIP, sửa lỗi driver_id/face_uid, chạy normalize/check/compare, làm sạch ZIP, viết phiếu QC |
+| Phạm Duy Thanh | Annotator c1, Data engineer / QC | Gán c1 (state + 3 ảnh tổng hợp + ảnh thật c1r); sửa REVIEW_FLAG, event 466–479 và role c1r; chạy normalize/check/compare, viết phiếu QC |
 | Trần Trọng Thái | Annotator c2 | Gán c2 (state + 3 ảnh + c2r); sửa event phone thừa 10–29 và group của 4 mặt |
 | Nguyễn Thị Hương Giang | Annotator c3 | Gán c3 (state + 3 ảnh + c3r); xử lý đoạn che mắt 228–254 và event chạm biên cuối clip |
 | Nguyễn Ngọc Đức | Annotator độc lập, Reviewer | Gán độc lập c1 (`-r2`); review flag và phân xử bất đồng landmark c1 |
